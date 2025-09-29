@@ -1,0 +1,35 @@
+﻿module Index
+
+@model IEnumerable<PuslerasTilin.Models.Product>
+    @{
+    ViewData["Title"] = "Catálogo";
+    }
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Amigurumis y más…</h2>
+            <p>Hecho a mano, con amor. Descubre nuestra colección.</p>
+            <div class="cta-row">
+                <a href="#catalogo" class="btn">Ver catálogo</a>
+                <button class="btn" data-open-cart>Abrir carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo" class="grid">
+        @foreach (var p in Model)
+        {
+        <article class="card">
+            <div class="img-wrap">
+                <img src="@Url.Content(p.ImageUrl)" alt="@p.Name" />
+            </div>
+            <div class="card-body">
+                <h3>@p.Name</h3>
+                <p class="desc">@p.Description</p>
+                <div class="row">
+                    <strong>@p.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-MX"))</strong>
+                    <button class="btn" data-add="@p.Id">Añadir</button>
+                </div>
+            </div>
+        </article>
+        }
+    </section>

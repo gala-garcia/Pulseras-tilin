@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Pusleras Tilín</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="nav">
+        <div class="brand">
+            <img src="~/images/logo.png" alt="Pusleras Tilín" class="logo" />
+            <div>
+                <h1>Pusleras Tilín</h1>
+                <small>Tejido con amor</small>
+            </div>
+        </div>
+        <nav class="nav-actions">
+            <form asp-controller="Products" asp-action="Index" method="get">
+                <input name="q" class="search" placeholder="Buscar..." />
+            </form>
+            <button class="btn-ghost" data-open-login>Ingresar</button>
+            <button class="btn-ghost" data-open-cart>Carrito</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <partial name="~/Views/Shared/_CartDrawer.cshtml" />
+    <partial name="~/Views/Shared/_LoginModal.cshtml" />
+
+    <footer class="footer">© @DateTime.Now.Year Pusleras Tilín — Proyecto escolar</footer>
+
+    <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
